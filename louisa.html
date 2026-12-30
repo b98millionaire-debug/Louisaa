@@ -1,0 +1,778 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لويزا للعطور | LOUISA PERFUMES - Parfumier Luxe</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Tajawal (Arabic) & Playfair Display (Luxury Latin) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            beige: '#EDE3DA',
+            gold: {
+              DEFAULT: '#B8924A',
+              light: '#D4AF6A',
+              dark: '#8C6D32'
+            },
+            burgundy: {
+              DEFAULT: '#6E1E3A',
+              light: '#8E2A4D'
+            },
+            charcoal: '#231F20'
+          },
+          fontFamily: {
+            arabic: ['Tajawal', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #FAF7F2;
+      color: #231F20;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #B8924A 0%, #D4AF6A 50%, #9E7B3B 100%);
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #9E7B3B 0%, #D4AF6A 50%, #8C6D32 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.45s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/20 selection:text-burgundy">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-gold/20 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center text-white shadow-md">
+          <i class="fa-solid fa-spray-can-sparkles text-lg"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-xl font-extrabold text-charcoal tracking-wide">لويزا</span>
+          <span class="block text-[10px] font-serif tracking-[0.22em] text-gold font-semibold">LOUISA PERFUMES</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal/80">
+        <a href="#home" class="hover:text-gold transition-colors">الرئيسية</a>
+        <a href="#products" class="hover:text-gold transition-colors">المنتجات</a>
+        <a href="#about" class="hover:text-gold transition-colors">من نحن</a>
+        <a href="#contact" class="hover:text-gold transition-colors">تواصل معنا</a>
+      </nav>
+
+      <!-- Actions: Admin Orders Notification Bell & Mobile Menu -->
+      <div class="flex items-center gap-3">
+        <button id="openAdminBtn" class="relative flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-white border border-gold/30 hover:border-gold text-charcoal text-xs sm:text-sm font-semibold shadow-sm transition-all">
+          <i class="fa-regular fa-bell text-gold text-base"></i>
+          <span class="hidden sm:inline">إشعارات الطلبات</span>
+          <span id="orderBadge" class="hidden absolute -top-1.5 -left-1.5 min-w-[20px] h-5 px-1.5 rounded-full bg-burgundy text-white text-[11px] font-bold flex items-center justify-center shadow-md">0</span>
+        </button>
+
+        <button id="mobileMenuBtn" class="md:hidden w-10 h-10 rounded-full bg-white border border-gold/20 flex items-center justify-center text-charcoal">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-cream border-t border-gold/20 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#home" class="block py-2 hover:text-gold">الرئيسية</a>
+      <a href="#products" class="block py-2 hover:text-gold">المنتجات</a>
+      <a href="#about" class="block py-2 hover:text-gold">من نحن</a>
+      <a href="#contact" class="block py-2 hover:text-gold">تواصل معنا</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative overflow-hidden bg-beige/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16 grid lg:grid-cols-12 gap-8 items-center">
+      <!-- Hero Text Content -->
+      <div class="lg:col-span-5 text-center lg:text-right space-y-5 order-2 lg:order-1">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-gold/15 text-gold-dark text-xs font-bold tracking-wider">
+          دار العطور الفاخرة • PARFUMIER LUXE
+        </span>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-charcoal leading-tight">
+          لويزا للعطور
+          <span class="block font-serif text-2xl sm:text-3xl gold-text mt-2 tracking-widest">LOUISA PERFUMES</span>
+        </h1>
+        <p class="text-charcoal/75 text-base sm:text-lg leading-relaxed">
+          فخامة العطور التي تأسر الحواس وتترك أثراً لا يُنسى. تشكيلة استثنائية ممزوجة بأرقى الزيوت الفرنسية والنفحات الشرقية الساحرة.
+        </p>
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+          <a href="#products" class="px-8 py-3.5 rounded-full gold-gradient text-white font-bold shadow-lg hover:shadow-xl hover:opacity-95 transition-all flex items-center gap-2">
+            <span>تصفح المنتجات</span>
+            <i class="fa-solid fa-arrow-down text-sm"></i>
+          </a>
+          <a href="#about" class="px-7 py-3.5 rounded-full bg-white border border-gold/40 text-charcoal font-semibold hover:bg-beige/50 transition-all">
+            اكتشف قصتنا
+          </a>
+        </div>
+        <div class="pt-4 flex items-center justify-center lg:justify-start gap-6 text-xs text-charcoal/70 font-medium">
+          <div class="flex items-center gap-1.5"><i class="fa-solid fa-truck-fast text-gold"></i> توصيل لجميع مدن المغرب</div>
+          <div class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-gold"></i> دفع آمن عند الاستلام أو بالبطاقة</div>
+        </div>
+      </div>
+
+      <!-- Hero Visual Banner (Uses uploaded image 1000168912.png with elegant fallback) -->
+      <div class="lg:col-span-7 order-1 lg:order-2">
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-[#efe5dc]">
+          <img
+            src="1000168912.png"
+            alt="تشكيلة عطور لويزا الفاخرة - LOUISA PERFUMES"
+            class="w-full h-auto object-cover"
+            onerror="this.style.display='none'; document.getElementById('heroFallback').classList.remove('hidden');"
+          />
+          <!-- Artistic Fallback Banner if local image isn't placed in the same directory -->
+          <div id="heroFallback" class="hidden w-full aspect-[16/9] bg-gradient-to-br from-[#EFE2D8] via-[#FAF4EE] to-[#E5D5C8] flex flex-col items-center justify-center p-6 text-center">
+            <div class="flex items-end justify-center gap-3 sm:gap-5 mb-4">
+              <div class="w-10 sm:w-14 h-24 sm:h-32 rounded-t-2xl rounded-b-xl bg-gradient-to-b from-burgundy to-[#4a1026] shadow-lg relative border border-white/40"><div class="w-5 h-5 bg-gold-light rounded-full mx-auto -mt-3 border border-white"></div></div>
+              <div class="w-10 sm:w-14 h-28 sm:h-36 rounded-t-2xl rounded-b-xl bg-gradient-to-b from-[#F2C6CE] to-[#E29CA8] shadow-lg relative border border-white/60"><div class="w-5 h-5 bg-gold-light rounded-full mx-auto -mt-3 border border-white"></div></div>
+              <div class="w-12 sm:w-16 h-32 sm:h-40 rounded-t-2xl rounded-b-xl bg-gradient-to-b from-[#F6E6D0] to-[#DFC198] shadow-xl relative border border-white/80"><div class="w-6 h-6 bg-gold rounded-full mx-auto -mt-4 border border-white"></div></div>
+              <div class="w-10 sm:w-14 h-28 sm:h-36 rounded-t-2xl rounded-b-xl bg-gradient-to-b from-[#D5E1CE] to-[#A9BEA0] shadow-lg relative border border-white/60"><div class="w-5 h-5 bg-gold-light rounded-full mx-auto -mt-3 border border-white"></div></div>
+              <div class="w-10 sm:w-14 h-24 sm:h-32 rounded-t-2xl rounded-b-xl bg-gradient-to-b from-white to-[#DCE2E6] shadow-lg relative border border-white"><div class="w-5 h-5 bg-gold-light rounded-full mx-auto -mt-3 border border-white"></div></div>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold gold-text">لويزا</h2>
+            <p class="font-serif tracking-[0.25em] text-gold-dark text-xs sm:text-sm font-semibold">LOUISA PERFUMES • PARFUMIER LUXE</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-gold text-xs font-bold tracking-[0.2em] uppercase">تشكيلتنا الحصرية</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-charcoal mt-1">اختر عطرك المفضل</h2>
+      <p class="text-charcoal/70 mt-2 text-sm sm:text-base">
+        اضغط على "اطلب الآن" لأي عطر لتعبئة معلومات التوصيل واختيار طريقة الدفع المناسبة لك.
+      </p>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" id="filterTabs">
+      <button data-filter="all" class="filter-btn px-5 py-2 rounded-full text-sm font-bold transition-all gold-gradient text-white shadow-md">الكل</button>
+      <button data-filter="women" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold transition-all bg-white border border-gold/25 text-charcoal hover:border-gold">نسائي</button>
+      <button data-filter="men" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold transition-all bg-white border border-gold/25 text-charcoal hover:border-gold">رجالي</button>
+      <button data-filter="unisex" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold transition-all bg-white border border-gold/25 text-charcoal hover:border-gold">للجنسين</button>
+      <button data-filter="luxury" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold transition-all bg-white border border-gold/25 text-charcoal hover:border-gold">فاخرة</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="bg-beige/50 border-y border-gold/15 py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8 text-center">
+      <div class="bg-white p-7 rounded-3xl shadow-sm border border-gold/10">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gold/10 text-gold flex items-center justify-center text-2xl mb-4">
+          <i class="fa-solid fa-gem"></i>
+        </div>
+        <h3 class="text-lg font-bold text-charcoal mb-2">جودة فرنسية أصلية</h3>
+        <p class="text-sm text-charcoal/70 leading-relaxed">نستخلص عطورنا من أجود الزيوت العطرية المركزة لضمان ثبات وفوحان يدوم طوال اليوم.</p>
+      </div>
+      <div class="bg-white p-7 rounded-3xl shadow-sm border border-gold/10">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gold/10 text-gold flex items-center justify-center text-2xl mb-4">
+          <i class="fa-solid fa-truck-fast"></i>
+        </div>
+        <h3 class="text-lg font-bold text-charcoal mb-2">توصيل سريع للمغرب</h3>
+        <p class="text-sm text-charcoal/70 leading-relaxed">نوصل طلبك إلى باب منزلك في أكادير، الدار البيضاء، الرباط، مراكش وجميع المدن المغربية.</p>
+      </div>
+      <div class="bg-white p-7 rounded-3xl shadow-sm border border-gold/10">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gold/10 text-gold flex items-center justify-center text-2xl mb-4">
+          <i class="fa-solid fa-credit-card"></i>
+        </div>
+        <h3 class="text-lg font-bold text-charcoal mb-2">دفع مرن وآمن</h3>
+        <p class="text-sm text-charcoal/70 leading-relaxed">اختر الدفع عند الاستلام أو عبر البطاقة البنكية بكل سهولة وشفافية.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Contact -->
+  <footer id="contact" class="bg-charcoal text-cream/85 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+      <div>
+        <div class="mb-3">
+          <span class="text-2xl font-extrabold text-white">لويزا</span>
+          <span class="block text-xs font-serif tracking-[0.22em] text-gold-light">LOUISA PERFUMES</span>
+        </div>
+        <p class="text-sm text-cream/65 leading-relaxed">
+          علامة عطور فاخرة تجمع بين الأناقة الفرنسية والذوق المغربي الرفيع.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-3">روابط سريعة</h4>
+        <ul class="space-y-2 text-sm text-cream/70">
+          <li><a href="#home" class="hover:text-gold-light transition-colors">الرئيسية</a></li>
+          <li><a href="#products" class="hover:text-gold-light transition-colors">المنتجات</a></li>
+          <li><a href="#about" class="hover:text-gold-light transition-colors">من نحن</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-3">تواصل معنا</h4>
+        <p class="text-sm text-cream/70 mb-2"><i class="fa-solid fa-location-dot text-gold-light ml-2"></i>المغرب - توصيل لجميع المدن</p>
+        <p class="text-sm text-cream/70 mb-4"><i class="fa-brands fa-whatsapp text-gold-light ml-2"></i>06 00 00 00 00</p>
+        <div class="flex items-center gap-3">
+          <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold transition-colors flex items-center justify-center"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold transition-colors flex items-center justify-center"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold transition-colors flex items-center justify-center"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+    <p class="text-center text-xs text-cream/50 pt-6">
+      © 2026 لويزا للعطور (LOUISA PERFUMES). جميع الحقوق محفوظة.
+    </p>
+  </footer>
+
+  <!-- ORDER & CHECKOUT MODAL -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl shadow-2xl border border-gold/20 animate-fade-in">
+      <!-- Modal Header -->
+      <div class="sticky top-0 bg-white z-10 px-6 py-4 border-b border-gold/15 flex items-center justify-between">
+        <h3 class="text-lg sm:text-xl font-extrabold text-charcoal">إتمام الطلب</h3>
+        <button id="closeOrderModal" class="w-9 h-9 rounded-full bg-cream hover:bg-beige text-charcoal flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Order Form View -->
+      <form id="orderForm" class="p-6 space-y-5">
+        <!-- Selected Product Summary -->
+        <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-cream border border-gold/20">
+          <div id="modalProductVisual" class="w-16 h-16 rounded-xl flex items-center justify-center shrink-0 shadow-inner"></div>
+          <div class="flex-1 min-w-0">
+            <h4 id="modalProductName" class="font-bold text-charcoal text-base truncate"></h4>
+            <p id="modalProductMeta" class="text-xs text-charcoal/65 mt-0.5"></p>
+            <p id="modalProductPrice" class="text-sm font-extrabold text-burgundy mt-1"></p>
+          </div>
+          <!-- Quantity -->
+          <div class="flex items-center gap-2 bg-white rounded-full border border-gold/30 p-1">
+            <button type="button" id="qtyMinus" class="w-7 h-7 rounded-full hover:bg-beige text-charcoal font-bold">-</button>
+            <span id="qtyValue" class="w-6 text-center text-sm font-bold">1</span>
+            <button type="button" id="qtyPlus" class="w-7 h-7 rounded-full hover:bg-beige text-charcoal font-bold">+</button>
+          </div>
+        </div>
+
+        <!-- Customer Information -->
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-charcoal mb-1.5">الاسم الكامل *</label>
+            <input type="text" id="custName" required placeholder="مثال: سارة العمراني" class="w-full px-4 py-2.5 rounded-xl bg-cream/60 border border-gold/25 focus:border-gold focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-charcoal mb-1.5">رقم الهاتف *</label>
+            <input type="tel" id="custPhone" required placeholder="06 XX XX XX XX" class="w-full px-4 py-2.5 rounded-xl bg-cream/60 border border-gold/25 focus:border-gold focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-charcoal mb-1.5">المدينة *</label>
+            <select id="custCity" required class="w-full px-4 py-2.5 rounded-xl bg-cream/60 border border-gold/25 focus:border-gold focus:outline-none text-sm">
+              <option value="أكادير">أكادير</option>
+              <option value="الدار البيضاء">الدار البيضاء</option>
+              <option value="الرباط">الرباط</option>
+              <option value="مراكش">مراكش</option>
+              <option value="طنجة">طنجة</option>
+              <option value="فاس">فاس</option>
+              <option value="مكناس">مكناس</option>
+              <option value="وجدة">وجدة</option>
+              <option value="مدينة أخرى">مدينة أخرى</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-charcoal mb-1.5">البريد الإلكتروني (اختياري)</label>
+            <input type="email" id="custEmail" placeholder="name@example.com" class="w-full px-4 py-2.5 rounded-xl bg-cream/60 border border-gold/25 focus:border-gold focus:outline-none text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-charcoal mb-1.5">العنوان الكامل للتوصيل *</label>
+          <input type="text" id="custAddress" required placeholder="الحي، الشارع، رقم الشقة أو العمارة" class="w-full px-4 py-2.5 rounded-xl bg-cream/60 border border-gold/25 focus:border-gold focus:outline-none text-sm" />
+        </div>
+
+        <!-- Payment Method -->
+        <div class="space-y-3">
+          <label class="block text-xs font-bold text-charcoal">طريقة الدفع</label>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <label class="cursor-pointer flex items-center gap-3 p-3.5 rounded-2xl border-2 border-gold bg-cream/60 has-[:checked]:border-burgundy has-[:checked]:bg-burgundy/5 transition-all">
+              <input type="radio" name="paymentMethod" value="cod" checked class="accent-burgundy w-4 h-4" />
+              <div>
+                <span class="block text-sm font-bold text-charcoal">الدفع عند الاستلام</span>
+                <span class="block text-[11px] text-charcoal/60">ادفع نقداً عند استلام عطرك</span>
+              </div>
+            </label>
+            <label class="cursor-pointer flex items-center gap-3 p-3.5 rounded-2xl border-2 border-gold/25 bg-cream/60 has-[:checked]:border-burgundy has-[:checked]:bg-burgundy/5 transition-all">
+              <input type="radio" name="paymentMethod" value="card" class="accent-burgundy w-4 h-4" />
+              <div>
+                <span class="block text-sm font-bold text-charcoal">الدفع بالبطاقة البنكية</span>
+                <span class="block text-[11px] text-charcoal/60">Visa / Mastercard / CMI</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Card Details (Shown when card is selected) -->
+          <div id="cardFields" class="hidden p-4 rounded-2xl bg-beige/40 border border-gold/30 space-y-3">
+            <div class="flex items-center justify-between text-xs text-charcoal/70 mb-1">
+              <span class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-lock text-emerald-700"></i> بيانات البطاقة البنكية (نموذج تجريبي آمن)</span>
+              <div class="flex gap-1.5 text-base">
+                <i class="fa-brands fa-cc-visa text-blue-800"></i>
+                <i class="fa-brands fa-cc-mastercard text-red-600"></i>
+              </div>
+            </div>
+            <div>
+              <input type="text" id="cardHolder" placeholder="الاسم كما يظهر على البطاقة" class="w-full px-3.5 py-2 rounded-xl bg-white border border-gold/25 text-sm focus:outline-none focus:border-gold" />
+            </div>
+            <div>
+              <input type="text" id="cardNumber" maxlength="19" placeholder="0000 0000 0000 0000" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-white border border-gold/25 text-sm text-right focus:outline-none focus:border-gold" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <input type="text" id="cardExpiry" maxlength="5" placeholder="MM/YY" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-white border border-gold/25 text-sm text-right focus:outline-none focus:border-gold" />
+              <input type="text" id="cardCvv" maxlength="4" placeholder="CVV" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-white border border-gold/25 text-sm text-right focus:outline-none focus:border-gold" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Total & Submit -->
+        <div class="pt-3 border-t border-gold/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="block text-xs text-charcoal/65">المجموع الإجمالي</span>
+            <span id="modalTotal" class="text-2xl font-extrabold text-burgundy">0 د.م</span>
+          </div>
+          <button type="submit" class="px-8 py-3.5 rounded-full gold-gradient text-white font-bold shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-check-circle"></i>
+            <span>تأكيد الطلب الآن</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Order Confirmation Screen -->
+      <div id="orderConfirmation" class="hidden p-8 text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h4 class="text-2xl font-extrabold text-charcoal">شكراً لك! تم استلام طلبك بنجاح</h4>
+        <p class="text-sm text-charcoal/70 max-w-md mx-auto">
+          رقم طلبك هو <span id="confirmOrderId" class="font-bold text-burgundy"></span>. تم إرسال إشعار فوري للبائع وسنتواصل معك قريباً لتأكيد التوصيل.
+        </p>
+        <div id="confirmSummary" class="max-w-md mx-auto bg-cream rounded-2xl p-4 text-right text-sm space-y-1.5 border border-gold/20"></div>
+        <button id="doneConfirmBtn" class="mt-4 px-8 py-3 rounded-full gold-gradient text-white font-bold shadow-md">
+          العودة للمتجر
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN / OWNER NOTIFICATIONS DASHBOARD MODAL -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm">
+    <div class="bg-cream w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl border border-gold/30 animate-fade-in">
+      <div class="sticky top-0 bg-white z-10 px-6 py-4 border-b border-gold/20 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-bell text-gold text-xl"></i>
+          <h3 class="text-lg font-extrabold text-charcoal">لوحة إشعارات البائع (الطلبات الواردة)</h3>
+        </div>
+        <button id="closeAdminModal" class="w-9 h-9 rounded-full bg-cream hover:bg-beige text-charcoal flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <!-- Important Production Info Banner -->
+        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed flex gap-2.5">
+          <i class="fa-solid fa-circle-info mt-0.5 text-amber-600 text-base"></i>
+          <div>
+            <strong>ملاحظة تقنية لصاحب المتجر:</strong> في النسخة الحية على الإنترنت، لاستقبال الأموال فعلياً في حسابك البنكي وتلقي إشعارات حقيقية على هاتفك، يتم ربط الموقع ببوابة دفع معتمدة (مثل <strong>CMI</strong> في المغرب أو <strong>Stripe / PayPal</strong>) وخدمة إشعارات خلفية (WhatsApp API / Email / Telegram).
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-bold text-charcoal">إجمالي الطلبات: <span id="adminOrderCount" class="text-burgundy">0</span></span>
+          <button id="clearOrdersBtn" class="text-xs font-semibold text-red-700 hover:underline flex items-center gap-1">
+            <i class="fa-regular fa-trash-can"></i> مسح سجل الطلبات
+          </button>
+        </div>
+
+        <div id="ordersList" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-5 z-50 hidden max-w-sm bg-charcoal text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-gold/40 flex items-center gap-3 text-sm animate-fade-in">
+    <i class="fa-solid fa-bell text-gold-light text-lg"></i>
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    // ===== Product Catalog (6 Luxury Perfumes Inspired by Brand Image) =====
+    const PRODUCTS = [
+      {
+        id: 'louisa-ruby',
+        name: 'لويزا روبي (Louisa Ruby)',
+        category: 'women',
+        categoryLabel: 'نسائي',
+        size: '100 مل',
+        price: 450,
+        description: 'نفحات ساحرة من التوت البري والعنبر الزهري مع لمسة دافئة من الفانيليا الفاخرة.',
+        gradient: 'from-[#8E1E46] to-[#520D26]',
+        cap: 'bg-gold-light'
+      },
+      {
+        id: 'louisa-rose',
+        name: 'لويزا روز (Louisa Rose)',
+        category: 'women',
+        categoryLabel: 'نسائي',
+        size: '100 مل',
+        price: 390,
+        description: 'عبير الورد الدمشقي الناعم ممزوجاً بالمسك الأبيض ولمسات مخملية من الفانيليا.',
+        gradient: 'from-[#F1C1CA] to-[#D98F9E]',
+        cap: 'bg-gold-light'
+      },
+      {
+        id: 'louisa-gold',
+        name: 'لويزا غولد (Louisa Gold)',
+        category: 'luxury',
+        categoryLabel: 'فاخرة',
+        size: '100 مل',
+        price: 550,
+        description: 'تحفة عطرية دافئة تجمع بين العود الفاخر والمسك الذهبي ولمسة من الشامبانيا.',
+        gradient: 'from-[#F6E2C4] to-[#CFA468]',
+        cap: 'bg-gold'
+      },
+      {
+        id: 'louisa-vert',
+        name: 'لويزا فير (Louisa Vert)',
+        category: 'men',
+        categoryLabel: 'رجالي',
+        size: '100 مل',
+        price: 350,
+        description: 'انتعاش راقٍ من الحمضيات الإيطالية والشاي الأبيض مع قاعدة خشبية هادئة.',
+        gradient: 'from-[#D2E0CA] to-[#98B28E]',
+        cap: 'bg-gold-light'
+      },
+      {
+        id: 'louisa-crystal',
+        name: 'لويزا كريستال (Louisa Crystal)',
+        category: 'unisex',
+        categoryLabel: 'للجنسين',
+        size: '100 مل',
+        price: 420,
+        description: 'نقاء الياسمين الأبيض مع خشب الأرز الفاخر لرائحة نقية تدوم طويلاً.',
+        gradient: 'from-[#FFFFFF] to-[#D6DEE4]',
+        cap: 'bg-gold-light'
+      },
+      {
+        id: 'louisa-discovery',
+        name: 'مجموعة لويزا الفاخرة (Discovery Set)',
+        category: 'luxury',
+        categoryLabel: 'فاخرة',
+        size: '5 × 15 مل',
+        price: 490,
+        description: 'علبة هدايا فاخرة تضم جميع عطور لويزا الخمسة بحجم عملي مناسب للسفر والتجربة.',
+        gradient: 'from-[#B8924A] to-[#6E1E3A]',
+        cap: 'bg-white'
+      }
+    ];
+
+    const STORAGE_KEY = 'louisa_perfumes_orders_v1';
+    let selectedProduct = null;
+    let quantity = 1;
+    let activeFilter = 'all';
+
+    // ===== Helper Functions =====
+    function getOrders() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveOrders(orders) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+      updateOrderBadge();
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 4500);
+    }
+
+    function updateOrderBadge() {
+      const orders = getOrders();
+      const newCount = orders.filter(o => o.status === 'جديد').length;
+      const badge = document.getElementById('orderBadge');
+      if (newCount > 0) {
+        badge.textContent = newCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // ===== Render Products Grid =====
+    function renderProducts(filter = 'all') {
+      const grid = document.getElementById('productsGrid');
+      const items = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+
+      grid.innerHTML = items.map(p => `
+        <article class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-gold/15 transition-all duration-300 flex flex-col group">
+          <!-- Bottle Art -->
+          <div class="relative h-56 bg-gradient-to-br from-cream to-beige/60 flex items-center justify-center p-6">
+            <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-white/90 text-gold-dark text-[11px] font-bold shadow-sm border border-gold/20">
+              ${p.categoryLabel}
+            </span>
+            <div class="relative transition-transform duration-300 group-hover:scale-105 flex flex-col items-center">
+              <div class="w-6 h-6 rounded-full ${p.cap} border-2 border-white shadow-md -mb-1 z-10"></div>
+              <div class="w-7 h-2.5 bg-gold rounded-sm z-10"></div>
+              <div class="w-24 h-28 rounded-t-3xl rounded-b-2xl bg-gradient-to-b ${p.gradient} shadow-xl border border-white/60 flex items-center justify-center">
+                <div class="bg-white/85 backdrop-blur-sm px-2.5 py-1 rounded-md text-center shadow-sm">
+                  <span class="block text-[9px] font-extrabold text-charcoal tracking-wide">لويزا</span>
+                  <span class="block text-[6px] font-serif text-gold-dark tracking-widest">LOUISA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <h3 class="font-bold text-charcoal text-lg">${p.name}</h3>
+              <span class="text-xs text-charcoal/55 bg-cream px-2 py-0.5 rounded-full shrink-0">${p.size}</span>
+            </div>
+            <p class="text-sm text-charcoal/70 leading-relaxed mb-5 flex-1">${p.description}</p>
+            <div class="flex items-center justify-between pt-3 border-t border-gold/10">
+              <div>
+                <span class="text-xl font-extrabold text-burgundy">${p.price}</span>
+                <span class="text-xs font-bold text-charcoal/65 mr-0.5">د.م</span>
+              </div>
+              <button onclick="openOrderModal('${p.id}')" class="px-5 py-2.5 rounded-full gold-gradient text-white text-sm font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-1.5">
+                <i class="fa-solid fa-bag-shopping text-xs"></i>
+                <span>اطلب الآن</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ===== Filter Tabs =====
+    document.getElementById('filterTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.className = 'filter-btn px-5 py-2 rounded-full text-sm font-semibold transition-all bg-white border border-gold/25 text-charcoal hover:border-gold';
+      });
+      btn.className = 'filter-btn px-5 py-2 rounded-full text-sm font-bold transition-all gold-gradient text-white shadow-md';
+      renderProducts(activeFilter);
+    });
+
+    // ===== Order Modal Logic =====
+    function openOrderModal(productId) {
+      selectedProduct = PRODUCTS.find(p => p.id === productId);
+      if (!selectedProduct) return;
+      quantity = 1;
+
+      document.getElementById('modalProductName').textContent = selectedProduct.name;
+      document.getElementById('modalProductMeta').textContent = `${selectedProduct.categoryLabel} • الحجم: ${selectedProduct.size}`;
+      document.getElementById('modalProductPrice').textContent = `${selectedProduct.price} د.م`;
+      document.getElementById('modalProductVisual').className = `w-16 h-16 rounded-xl flex items-center justify-center shrink-0 shadow-inner bg-gradient-to-b ${selectedProduct.gradient}`;
+      document.getElementById('modalProductVisual').innerHTML = `<i class="fa-solid fa-spray-can-sparkles text-white text-xl drop-shadow"></i>`;
+      updateModalTotal();
+
+      document.getElementById('orderForm').classList.remove('hidden');
+      document.getElementById('orderConfirmation').classList.add('hidden');
+      document.getElementById('orderModal').classList.remove('hidden');
+      document.getElementById('orderModal').classList.add('flex');
+    }
+
+    function closeOrderModal() {
+      document.getElementById('orderModal').classList.add('hidden');
+      document.getElementById('orderModal').classList.remove('flex');
+    }
+
+    function updateModalTotal() {
+      document.getElementById('qtyValue').textContent = quantity;
+      const total = selectedProduct ? selectedProduct.price * quantity : 0;
+      document.getElementById('modalTotal').textContent = `${total} د.م`;
+    }
+
+    document.getElementById('qtyPlus').addEventListener('click', () => { quantity++; updateModalTotal(); });
+    document.getElementById('qtyMinus').addEventListener('click', () => { if (quantity > 1) { quantity--; updateModalTotal(); } });
+    document.getElementById('closeOrderModal').addEventListener('click', closeOrderModal);
+    document.getElementById('doneConfirmBtn').addEventListener('click', closeOrderModal);
+
+    // Toggle Card Fields
+    document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        const cardFields = document.getElementById('cardFields');
+        const isCard = e.target.value === 'card';
+        cardFields.classList.toggle('hidden', !isCard);
+      });
+    });
+
+    // Format Card Number Input
+    document.getElementById('cardNumber').addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 16);
+      e.target.value = digits.replace(/(.{4})/g, '$1 ').trim();
+    });
+
+    // Submit Order
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const city = document.getElementById('custCity').value;
+      const address = document.getElementById('custAddress').value.trim();
+      const email = document.getElementById('custEmail').value.trim();
+
+      if (paymentMethod === 'card') {
+        const num = document.getElementById('cardNumber').value.replace(/\s/g, '');
+        if (num.length < 12) {
+          showToast('يرجى إدخال رقم بطاقة بنكية صحيح.');
+          return;
+        }
+      }
+
+      const orderId = 'LZ-' + Math.floor(10000 + Math.random() * 90000);
+      const total = selectedProduct.price * quantity;
+      const order = {
+        id: orderId,
+        createdAt: new Date().toLocaleString('ar-MA'),
+        productName: selectedProduct.name,
+        quantity,
+        total,
+        customerName: name,
+        phone,
+        city,
+        address,
+        email,
+        paymentMethod: paymentMethod === 'card' ? 'مدفوع بالبطاقة (محاكاة)' : 'الدفع عند الاستلام',
+        status: 'جديد'
+      };
+
+      const orders = getOrders();
+      orders.unshift(order);
+      saveOrders(orders);
+
+      document.getElementById('confirmOrderId').textContent = `#${orderId}`;
+      document.getElementById('confirmSummary').innerHTML = `
+        <p><strong>المنتج:</strong> ${order.productName} (×${order.quantity})</p>
+        <p><strong>المجموع:</strong> <span class="text-burgundy font-bold">${order.total} د.م</span></p>
+        <p><strong>طريقة الدفع:</strong> ${order.paymentMethod}</p>
+        <p><strong>المدينة والعنوان:</strong> ${order.city} - ${order.address}</p>
+      `;
+
+      document.getElementById('orderForm').classList.add('hidden');
+      document.getElementById('orderConfirmation').classList.remove('hidden');
+      document.getElementById('orderForm').reset();
+      document.getElementById('cardFields').classList.add('hidden');
+      showToast(`تم استلام طلبك بنجاح! رقم الطلب #${orderId}`);
+    });
+
+    // ===== Admin Notifications Modal =====
+    function renderOrdersList() {
+      const orders = getOrders();
+      document.getElementById('adminOrderCount').textContent = orders.length;
+      const list = document.getElementById('ordersList');
+
+      if (orders.length === 0) {
+        list.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-charcoal/55 text-sm border border-gold/15">لا توجد طلبات واردة حالياً.</div>`;
+        return;
+      }
+
+      list.innerHTML = orders.map(o => `
+        <div class="bg-white rounded-2xl p-4 border ${o.status === 'جديد' ? 'border-burgundy/40 ring-1 ring-burgundy/15' : 'border-gold/20'} shadow-sm space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-burgundy text-sm">#${o.id}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${o.status === 'جديد' ? 'bg-burgundy/10 text-burgundy' : o.status === 'قيد التجهيز' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${o.status}</span>
+            </div>
+            <span class="text-[11px] text-charcoal/50">${o.createdAt}</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-1.5 text-xs text-charcoal/80">
+            <p><strong>العميل:</strong> ${o.customerName}</p>
+            <p><strong>الهاتف:</strong> <span dir="ltr">${o.phone}</span></p>
+            <p><strong>العنوان:</strong> ${o.city} - ${o.address}</p>
+            <p><strong>الدفع:</strong> <span class="font-semibold text-gold-dark">${o.paymentMethod}</span></p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gold/10 text-xs">
+            <span><strong>المنتج:</strong> ${o.productName} (×${o.quantity}) — <strong class="text-burgundy">${o.total} د.م</strong></span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="setOrderStatus('${o.id}', 'قيد التجهيز')" class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">قيد التجهيز</button>
+              <button onclick="setOrderStatus('${o.id}', 'تم التسليم')" class="px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold">تم التسليم</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setOrderStatus(orderId, status) {
+      const orders = getOrders().map(o => o.id === orderId ? { ...o, status } : o);
+      saveOrders(orders);
+      renderOrdersList();
+    }
+
+    document.getElementById('openAdminBtn').addEventListener('click', () => {
+      renderOrdersList();
+      document.getElementById('adminModal').classList.remove('hidden');
+      document.getElementById('adminModal').classList.add('flex');
+    });
+    document.getElementById('closeAdminModal').addEventListener('click', () => {
+      document.getElementById('adminModal').classList.add('hidden');
+      document.getElementById('adminModal').classList.remove('flex');
+    });
+    document.getElementById('clearOrdersBtn').addEventListener('click', () => {
+      saveOrders([]);
+      renderOrdersList();
+      showToast('تم مسح سجل الطلبات.');
+    });
+
+    // Mobile menu toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Initialize
+    renderProducts();
+    updateOrderBadge();
+  </script>
+</body>
+</html>
+```
